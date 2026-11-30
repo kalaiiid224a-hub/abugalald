@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ابوجلال | للعقارات</title>
+<meta name="theme-color" content="#0B2E25">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:#F8F5EE;padding-bottom:70px}
+.navbar{display:flex;justify-content:space-between;align-items:center;background:#0B2E25;padding:12px;color:#fff;position:sticky;top:0;z-index:1000;border-bottom:2px solid #C9A227}
+.navbar .logo{font-size:17px;font-weight:900}.navbar .logo span{color:#C9A227}
+.navbar nav a{color:#E8DCC0;text-decoration:none;margin-left:4px;font-size:12px;font-weight:700;cursor:pointer;padding:6px 8px;border-radius:15px}
+.navbar nav a.active{background:#C9A227;color:#0B2E25}
+.hero{background:#0B2E25;text-align:center;padding:28px 12px;color:#fff}
+.hero h1{font-size:22px;font-weight:900}.hero h1 b{color:#C9A227}
+.hero p{font-size:13px;margin:8px 0 14px;opacity:.9}
+.search-box{display:flex;max-width:420px;margin:0 auto;background:#fff;border-radius:25px;overflow:hidden;padding:3px}
+.search-box input{flex:1;padding:10px 12px;border:none;font-size:13px;outline:none}
+.search-box button{background:#C9A227;color:#0B2E25;border:none;padding:0 16px;border-radius:20px;font-weight:900;cursor:pointer}
+.container{max-width:1000px;margin:0 auto;padding:0 10px}
+.section-header{margin:18px 0 12px}.section-header h2{color:#0B2E25;font-size:17px;font-weight:900;border-right:4px solid #C9A227;padding-right:8px}
+.filter-btn{background:#fff;color:#0B2E25;border:1px solid #ddd;padding:6px 12px;border-radius:15px;font-size:12px;font-weight:700;cursor:pointer;margin-left:4px}
+.filter-btn.active{background:#0B2E25;color:#FFD700}
+.properties-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.property-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.07);position:relative}
+.property-img{width:100%;height:140px;object-fit:cover;background:#eee}
+.tag{position:absolute;top:6px;right:6px;padding:3px 8px;color:#fff;font-size:10px;border-radius:12px;font-weight:700}
+.tag.rent{background:#C9A227;color:#0B2E25}.tag.sale{background:#0B2E25}.tag.buy{background:#8B1E3F}
+.card-content{padding:10px}.card-content h3{font-size:13px;font-weight:900;color:#0B2E25}
+.card-content .location{color:#888;font-size:11px;margin:4px 0}.card-content .price{color:#0B2E25;font-weight:900;font-size:12px;margin-bottom:4px}
+.card-content .contact{font-size:11px;color:#C9A227;font-weight:700;margin-bottom:8px}
+.btn-details{display:flex;gap:5px}.btn-details a{flex:1;text-align:center;padding:7px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:800}
+.btn-call{background:#0B2E25;color:#fff}.btn-whats{background:#25D366;color:#fff}
+.request-section{background:#0B2E25;padding:18px;border-radius:14px;margin:10px;color:#fff}
+.request-section h2{color:#FFD700;font-size:16px}
+.request-form{background:#fff;padding:14px;border-radius:10px;display:grid;gap:10px;margin-top:12px;color:#333}
+.form-group{display:flex;flex-direction:column}.form-group label{margin-bottom:4px;font-weight:800;font-size:12px}
+.form-group input,.form-group select{padding:10px;border:1px solid #ddd;border-radius:8px;font-size:13px;outline:none}
+.cam-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cam-btn{display:block;text-align:center;padding:14px 6px;border-radius:10px;font-weight:900;font-size:13px;cursor:pointer}
+.cam-btn.camera{background:#0B2E25;color:#fff}
+.cam-btn.gallery{background:#C9A227;color:#0B2E25}
+#previewImg{width:100%;height:170px;object-fit:cover;border-radius:10px;display:none;border:2px solid #C9A227}
+.btn-submit{background:#C9A227;color:#0B2E25;border:none;padding:13px;border-radius:8px;font-weight:900;cursor:pointer;font-size:14px}
+footer{background:#0B2E25;color:#E8DCC0;text-align:center;padding:16px;margin-top:20px;font-size:11px}
+#status{font-size:11px;text-align:center;margin:10px;font-weight:700;background:#FFF8DC;padding:7px;border-radius:15px}
+.bottom-bar{position:fixed;bottom:10px;left:10px;right:10px;z-index:999;display:flex;gap:8px}
+.bottom-bar a{flex:1;text-align:center;padding:12px;border-radius:25px;text-decoration:none;font-weight:900;font-size:13px}
+</style>
+</head>
+<body>
+<header class="navbar"><div class="logo">ابوجلال <span>👑</span></div><nav><a onclick="openTab('home')" id="link-home" class="active">الرئيسية</a><a onclick="openTab('properties')" id="link-properties">العقارات</a><a onclick="openTab('request')" id="link-request" style="background:#C9A227;color:#0B2E25">اعرض عقارك</a></nav></header>
+
+<div id="tab-home" class="tab-content" style="display:block"><div class="hero"><h1>عقارك الفخم <b>في انتظارك</b></h1><p>بيع • شراء • إيجار | التواصل 0968568895</p><div class="search-box"><input type="text" id="searchInput" placeholder="ابحث بالمدينة..."><button onclick="searchProperty()">بحث</button></div></div><div class="container"><div class="section-header"><h2>أحدث عروض الزبائن</h2></div><div id="status">جاري التحميل من السحاب...</div><div class="properties-grid" id="homePropertiesGrid"></div></div></div>
+
+<div id="tab-properties" class="tab-content" style="display:none"><div class="container"><div class="section-header"><h2>كل عروض الزبائن</h2></div><div><button class="filter-btn active" onclick="filterCategory('الكل',this)">الكل</button><button class="filter-btn" onclick="filterCategory('بيع',this)">بيع</button><button class="filter-btn" onclick="filterCategory('شراء',this)">شراء</button><button class="filter-btn" onclick="filterCategory('إيجار',this)">إيجار</button></div><br><div class="properties-grid" id="propertiesGrid"></div></div></div>
+
+<div id="tab-request" class="tab-content" style="display:none"><div class="container"><div class="request-section"><h2>📩 اعرض عقارك</h2><p style="font-size:12px;margin-top:5px;opacity:.9">ارفع صورة عقارك الحقيقية - ح يظهر لكل الناس طوالي</p><div class="request-form"><div class="form-group"><label>نوع الطلب</label><select id="reqType"><option value="بيع">عرض بيع</option><option value="شراء">طلب شراء</option><option value="إيجار">عرض / طلب إيجار</option></select></div><div class="form-group"><label>نوع العقار</label><select id="propType"><option value="شقة">شقة</option><option value="منزل">منزل</option><option value="أرض">أرض</option><option value="محل تجاري">محل تجاري</option></select></div><div class="form-group"><label>المدينة والحي *</label><input type="text" id="reqLocation" placeholder="مثال: امدرمان - الثورة"></div><div class="form-group"><label>السعر *</label><input type="text" id="reqBudget" placeholder="مثال: 50000"></div><div class="form-group"><label>وصف العقار</label><input type="text" id="reqDesc" placeholder="مثال: شقة غرفتين"></div><div class="form-group"><label>📸 صورة العقار الحقيقي *</label><div class="cam-btns"><label class="cam-btn camera">📸 افتح الكاميرا<input type="file" id="propImageCamera" accept="image/*" capture="environment" style="display:none" onchange="previewPropertyImage(this)"></label><label class="cam-btn gallery">🖼️ من الاستوديو<input type="file" id="propImage" accept="image/*" style="display:none" onchange="previewPropertyImage(this)"></label></div><br><img id="previewImg"></div><button type="button" class="btn-submit" id="publishBtn" onclick="publishCustomerRequest()">📲 انشر عقاري + ارسلو لـ 0968568895</button></div></div></div></div>
+
+<footer><p style="font-weight:900;color:#FFD700">ابوجلال للعقارات 👑</p><p>للتواصل: 0968568895 | © 2026</p></footer>
+<div class="bottom-bar"><a href="tel:0968568895" style="background:#0B2E25;color:#fff">📞 اتصل</a><a href="https://wa.me/249968568895" style="background:#25D366;color:#fff">💬 واتساب</a></div>
+
+<script>
+const ADMIN_PHONE_DISPLAY="0968568895";
+const ADMIN_WHATSAPP="249968568895";
+const DB_URL="https://mhda5000-default-rtdb.firebaseio.com/properties.json";
+
+let allProperties=[
+{type:'بيع',title:'فيلا فاخرة للبيع',location:'أمدرمان - الحارة العاشرة',price:'85,000,000 ج.س',image:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&auto=format&fit=crop&q=60'},
+{type:'إيجار',title:'شقة مفروشة',location:'الخرطوم - الرياض',price:'450,000 ج.س',image:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&auto=format&fit=crop&q=60'}
+];
+let selectedImageBase64="";
+
+async function loadFromCloud(){
+  try{
+    const res=await fetch(DB_URL);
+    const d=await res.json();
+    if(d){
+      const cloud=Object.values(d).reverse();
+      const defaults=allProperties.filter(p=>p.image && p.image.includes('unsplash'));
+      allProperties=[...cloud, ...defaults.filter(x=>!cloud.some(c=>c.location===x.location))];
+      document.getElementById('status').innerText="✅ متصل بالسحاب - "+allProperties.length+" عرض - أي زول بنشر بيظهر للكل";
+    } else {
+      document.getElementById('status').innerText="✅ متصل بالسحاب - لسه ما في عروض من الزبائن";
+    }
+    renderAll();
+  }catch(e){
+    document.getElementById('status').innerText="⚠️ ما اتصل بالسحاب - شغال بدون نت - افتح النت واعمل تحديث";
+    renderAll();
+  }
+}
+
+function previewPropertyImage(input){
+  const file=input.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const img=new Image();
+    img.onload=function(){
+      const canvas=document.createElement('canvas');
+      const max=800; let w=img.width, h=img.height;
+      if(w>max){ h=h*max/w; w=max; }
+      canvas.width=w; canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      selectedImageBase64=canvas.toDataURL('image/jpeg',0.7);
+      const p=document.getElementById('previewImg');
+      p.src=selectedImageBase64; p.style.display='block';
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function cardHTML(item){
+  let c='rent'; if(item.type==='بيع') c='sale'; if(item.type==='شراء') c='buy';
+  return `<div class="property-card" data-category="${item.type}"><div class="tag ${c}">${item.type}</div><img src="${item.image}" class="property-img" loading="lazy"><div class="card-content"><h3>${item.title}</h3><p class="location">📍 ${item.location}</p><p class="price">${item.price}</p><p class="contact">📞 للتواصل: ${ADMIN_PHONE_DISPLAY}</p><div class="btn-details"><a href="tel:${ADMIN_PHONE_DISPLAY}" class="btn-call">📞 اتصال</a><a href="https://wa.me/${ADMIN_WHATSAPP}" class="btn-whats">واتساب</a></div></div></div>`;
+}
+
+function renderAll(){
+  const grid=document.getElementById('propertiesGrid');
+  const homeGrid=document.getElementById('homePropertiesGrid');
+  if(!grid||!homeGrid) return;
+  grid.innerHTML=allProperties.map(cardHTML).join('');
+  homeGrid.innerHTML=allProperties.slice(0,10).map(cardHTML).join('');
+}
+
+async function publishCustomerRequest(){
+  const reqType=document.getElementById('reqType').value;
+  const propType=document.getElementById('propType').value;
+  const location=document.getElementById('reqLocation').value.trim();
+  const budget=document.getElementById('reqBudget').value.trim();
+  const desc=document.getElementById('reqDesc').value.trim();
+  if(location===""||budget===""){alert('املأ المدينة والسعر');return;}
+  if(!selectedImageBase64){alert('📸 اختر صورة اولاً');return;}
+  const btn=document.getElementById('publishBtn');
+  btn.innerText='⏳ جاري النشر في السحاب...'; btn.disabled=true;
+  const newObj={type:reqType,title:reqType+' '+propType,location:location,price:budget+' ج.س',desc:desc,image:selectedImageBase64,createdAt:Date.now()};
+  try{
+    const res=await fetch(DB_URL,{method:'POST',body:JSON.stringify(newObj)});
+    if(!res.ok) throw new Error('fail');
+    allProperties.unshift(newObj); renderAll();
+    document.getElementById('status').innerText="✅ متصل بالسحاب - "+allProperties.length+" عرض";
+    const msg=`📩 عقار جديد%0Aالنوع: ${reqType} ${propType}%0Aالمكان: ${location}%0Aالسعر: ${budget}%0Aالوصف: ${desc}`;
+    window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`,'_blank');
+    alert('✅ تم نشر عقارك في السحاب! ح يظهر لكل المستخدمين');
+    document.getElementById('reqLocation').value=""; document.getElementById('reqBudget').value=""; document.getElementById('reqDesc').value="";
+    document.getElementById('previewImg').style.display='none'; selectedImageBase64=""; openTab('home');
+  }catch(e){
+    alert('❌ ما اتنشر - اتأكد من النت وحاول تاني. لازم Rules في Firebase تكون read/write = true');
+  }
+  btn.innerText='📲 انشر عقاري + ارسلو لـ 0968568895'; btn.disabled=false;
+}
+
+function openTab(t){
+  document.querySelectorAll('.tab-content').forEach(x=>x.style.display='none');
+  document.querySelectorAll('.navbar nav a').forEach(l=>l.classList.remove('active'));
+  document.getElementById('tab-'+t).style.display='block';
+  document.getElementById('link-'+t).classList.add('active');
+}
+function filterCategory(c,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('#propertiesGrid .property-card').forEach(card=>{
+    const cat=card.getAttribute('data-category');
+    card.style.display=(c==='الكل'||cat===c)?'block':'none';
+  });
+}
+function searchProperty(){
+  const q=document.getElementById('searchInput').value.trim().toLowerCase();
+  if(!q){alert('اكتب الحي');return;}
+  openTab('properties');
+  setTimeout(()=>{
+    document.querySelectorAll('#propertiesGrid .property-card').forEach(card=>{
+      const loc=card.querySelector('.location').innerText.toLowerCase();
+      card.style.display=loc.includes(q)?'block':'none';
+    });
+  },100);
+}
+renderAll();
+loadFromCloud();
+setInterval(loadFromCloud,10000);
+</script>
+</body>
+</html>
