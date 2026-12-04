@@ -1,0 +1,13 @@
+{
+  "name": "ابوجلال للعقارات",
+  "short_name": "ابوجلال",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B2E25",
+  "theme_color": "#0B2E25",
+  "description": "بيع شراء إيجار - كل عقارات السودان",
+  "icons": [
+    {"src": "iconpng.jpg","sizes": "192x192","type": "image/jpeg"},
+    {"src": "iconpng.jpg","sizes": "512x512","type": "image/jpeg"}
+  ]
+}
