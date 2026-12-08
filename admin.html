@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة المسوقين - أبوجلال</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#F8F5EE;padding:12px}
+h2{text-align:center;color:#0B2E25;padding:10px}
+.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.08);border-right:4px solid #C9A227}
+.card.paid{border-right-color:#25D366}.card.unpaid{border-right-color:#dc2626}.card.pending{border-right-color:#f59e0b}
+.card b{font-size:15px}.card p{font-size:13px;color:#555;margin:4px 0}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.btns button{flex:1;padding:9px;border:none;border-radius:8px;font-weight:900;font-size:12px;cursor:pointer}
+.green{background:#25D366;color:#fff}.red{background:#dc2626;color:#fff}.gold{background:#C9A227}.gray{background:#eee}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:10px 0}
+</style>
+</head>
+<body>
+<div id="login" style="max-width:400px;margin:80px auto;background:#fff;padding:20px;border-radius:15px;text-align:center">
+<h2>👑 إدارة أبوجلال</h2><p style="font-size:13px;color:#777">خاص بالمدير فقط</p>
+<input id="pass" type="password" placeholder="كلمة سر المدير">
+<button onclick="login()" style="width:100%;padding:12px;background:#0B2E25;color:#fff;border:none;border-radius:10px;font-weight:900">دخول</button>
+</div>
+
+<div id="panel" style="display:none;max-width:700px;margin:auto">
+<h2>📋 المسوقين والمكاتب</h2>
+<p id="count" style="text-align:center;font-size:13px;color:#777"></p>
+<div id="list"></div>
+<a href="index.html" style="display:block;text-align:center;padding:10px;color:#0B2E25;font-weight:700">⬅ الرجوع للتطبيق</a>
+</div>
+
+<script>
+const DB="https://mhda5000-default-rtdb.firebaseio.com/marketers";
+function login(){ if(document.getElementById('pass').value==="Mo0126735718"){ document.getElementById('login').style.display='none'; document.getElementById('panel').style.display='block'; load(); } else alert('كلمة السر غلط'); }
+async function load(){
+  const r=await fetch(DB+".json"); const d=await r.json();
+  const list=document.getElementById('list'); list.innerHTML='';
+  if(!d){ list.innerHTML='<p style="text-align:center">لسه ما في مسوقين</p>'; return; }
+  const arr=Object.entries(d).reverse();
+  document.getElementById('count').innerText='العدد الكلي: '+arr.length+' | المدفوع: '+arr.filter(([k,v])=>v.paid).length+' | ما دفع: '+arr.filter(([k,v])=>!v.paid && v.type==='صاحب مكتب').length;
+  arr.forEach(([id,m])=>{
+    let statusText = m.status==='pending' ? '⏳ قيد المراجعة' : m.paid ? '✅ مدفوع وشغال' : '⛔ ما دفع - واقف';
+    let cls = m.paid ? 'paid' : m.status==='pending' ? 'pending' : 'unpaid';
+    let div=document.createElement('div'); div.className='card '+cls;
+    div.innerHTML=`<b>${m.type} - ${m.name}</b><p>📞 ${m.phone} | 📍 ${m.area||''} | 🏢 ${m.office||'لا يوجد'}<br>كود: <b>${m.code||'بدون كود'}</b> | الحالة: ${statusText}<br>مدفوع لحد: ${m.paidUntil||'---'}</p>
+    <div class="btns">
+      <button class="green" onclick="setPaid('${id}',true)">✅ تفعيل - دفع</button>
+      <button class="red" onclick="setPaid('${id}',false)">⛔ إيقاف - ما دفع</button>
+      <button class="gold" onclick="giveCode('${id}')">🔑 اديهو كود</button>
+      <button class="gray" onclick="remind('${m.phone}','${m.name}')">💬 تذكير بالدفع</button>
+      <button class="red" onclick="del('${id}')">🗑 حظر</button>
+    </div>`;
+    list.appendChild(div);
+  });
+}
+async function setPaid(id,paid){
+  let until=""; if(paid){ let d=new Date(); d.setDate(d.getDate()+30); until=d.toLocaleDateString('ar-EG'); }
+  await fetch(DB+"/"+id+".json",{method:'PATCH',body:JSON.stringify({paid,paidUntil:until,status:paid?'approved':'pending'})});
+  alert(paid?'تم التفعيل ✅ لمدة 30 يوم':'تم الإيقاف ⛔ - الكود واقف'); load();
+}
+async function giveCode(id){
+  let code=prompt('اكتب كود المكتب، مثال NOOR-01'); if(!code) return;
+  await fetch(DB+"/"+id+".json",{method:'PATCH',body:JSON.stringify({code})});
+  alert('تم حفظ الكود: '+code); load();
+}
+async function del(id){ if(!confirm('متأكد تحظر المسوق ده نهائي؟')) return; await fetch(DB+"/"+id+".json",{method:'DELETE'}); load(); }
+function remind(phone,name){
+  let msg='السلام عليكم '+name+'، اشتراكك في أبو جلال انتهى.\nعندك مهلة 3 أيام، حول بنكك 5810938 مبلغ 30,000 وارسل الإشعار، عشان كودك ما يقيف.\nأبوجلال - 0968568895';
+  window.open('https://wa.me/249'+phone.replace(/^0/,'')+'?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
